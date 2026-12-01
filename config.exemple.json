@@ -1,0 +1,69 @@
+{
+  "portail": {
+    "hote": "ieu.hikcentralconnect.com",
+    "fichier_cles": "/etc/ponctualite/cles.json"
+  },
+  "heure_limite": "07:30:59",
+  "decalage_utc": "+00:00",
+  "zone_par_defaut": "principale",
+  "zones": {
+    "principale": {
+      "niveau_normal": "Journee",
+      "niveau_retard": "Retardataires",
+      "jours_feries": "/etc/ponctualite/feries_principale.txt",
+      "seuil_min_passages": 5
+    },
+    "succursale": {
+      "niveau_normal": "Journee Succursale",
+      "niveau_retard": "Retardataires Succursale",
+      "jours_feries": "/etc/ponctualite/feries_succursale.txt",
+      "seuil_min_passages": 1
+    }
+  },
+  "sites": {
+    "siege": {
+      "libelle": "Siège",
+      "zone": "principale",
+      "lecteurs": ["identifiant-du-lecteur-du-siege"],
+      "lecteur_hors_ligne": "suspendre_zone",
+      "groupes_portail": ["Siège"]
+    },
+    "atelier": {
+      "libelle": "Atelier",
+      "zone": "principale",
+      "lecteurs": ["identifiant-du-lecteur-de-l-atelier"],
+      "lecteur_hors_ligne": "epargner_site",
+      "groupes_portail": ["Atelier"]
+    },
+    "sans_pointage": {
+      "libelle": "Sans pointage",
+      "zone": "principale",
+      "dans_rapport": false,
+      "groupes_portail": ["Sans pointage"]
+    },
+    "succursale": {
+      "libelle": "Succursale",
+      "zone": "succursale",
+      "lecteurs": ["identifiant-du-lecteur-de-la-succursale"],
+      "lecteur_hors_ligne": "epargner_site",
+      "groupes_portail": ["Succursale"],
+      "plage_matricules": [5001, 5999]
+    }
+  },
+  "fichier_personnel": "/etc/ponctualite/personnel.json",
+  "matricules_exclus": [],
+  "format_matricule": "\\d{4}",
+  "repertoires": {
+    "donnees": "/var/lib/ponctualite",
+    "journal": "/var/log/ponctualite/regle.log",
+    "demandes": "/var/www/acces/prive/demandes",
+    "traitees": "/var/lib/ponctualite/demandes-traitees"
+  },
+  "messagerie": {
+    "expediteur": "Contrôle d'accès (ne pas répondre) <noreply@exemple.org>",
+    "dsi": "DSI <dsi@exemple.org>",
+    "rapport_a": ["Ressources humaines <rh@exemple.org>"],
+    "rapport_cache": ["Direction générale <direction@exemple.org>"],
+    "commande_envoi": ["/usr/bin/msmtp", "-C", "/etc/ponctualite/msmtprc", "-t"]
+  }
+}
